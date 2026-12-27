@@ -11,9 +11,9 @@ arc install code-review
 ## Usage
 
 ```
-review PR #42                    # Standard review — auto-detects which lenses to apply
+quick review of PR #42          # Standard review — picks the lenses the diff calls for
 security review on PR #42        # Security-focused — CodeQuality + full OWASP Top 10
-full review PR #42               # Comprehensive — all 5 lenses applied
+review PR #42                    # Full review — every lens
 ```
 
 ## Lenses
@@ -26,13 +26,9 @@ full review PR #42               # Comprehensive — all 5 lenses applied
 | **EcosystemCompliance** | CLAUDE.md, arc-manifest, labels, SOP table, conventional commits | Config, manifest, docs changes |
 | **Performance** | N+1 queries, unbounded ops, pagination, memory, blocking in async | DB queries, hot paths, data processing |
 
-## How It Works
+## Result
 
-1. Reads the full PR diff via `gh pr diff`
-2. Detects what changed and selects relevant lenses
-3. Applies each lens checklist against the diff
-4. Posts findings as inline PR comments with `[severity/lens]` tags
-5. Posts a verdict: approve, request-changes, or comment
+Findings as inline PR comments with `[severity/lens]` tags, one GitHub review with the verdict, and a machine-readable verdict block. `skill/Verdict.md` holds the severity mapping and the block's schema.
 
 ## License
 

@@ -1,6 +1,6 @@
 # ArchitectureDocs — Canonical Architecture Source Loader
 
-**Loaded by:** the workflow-level Step 0 in `Workflows/FullReview.md` and `Workflows/StandardReview.md` (compass#98 F9) — grounding now runs on EVERY review, before lens detection, not just when the Architecture lens activates. `Architecture.md` §0 reuses the same cached fetch rather than re-fetching. May also be cited by other lenses when they need to cross-reference the target repo's bounded-context language.
+**Loaded by:** the Grounding section of `Workflows/FullReview.md` and `Workflows/StandardReview.md` (compass#98 F9) — grounding now runs on EVERY review, before lens detection, not just when the Architecture lens activates. `Architecture.md` §0 reuses the same cached fetch rather than re-fetching. May also be cited by other lenses when they need to cross-reference the target repo's bounded-context language.
 
 **Purpose:** make the Architecture lens *aware of the target repo's own documented architecture* — bounded-context glossary, layer model, separation-of-concerns boundaries — so it can flag drift against those rules instead of operating purely on diff heuristics.
 
@@ -251,7 +251,7 @@ A new identifier that names a concept the target repo's CONTEXT.md does not yet 
 
 ## 6. Output integration
 
-The Architecture lens emits its findings using the standard PR-comment shape (see `Workflows/FullReview.md` Step 10 and `Workflows/StandardReview.md` Step 7). The only difference for CONTEXT-derived findings is the cited source — include the doc + line.
+The Architecture lens emits its findings using the standard PR-comment shape (see `Verdict.md`). The only difference for CONTEXT-derived findings is the cited source — include the doc + line.
 
 The cite block on every CONTEXT-derived finding uses the canonical shape pinned in §2:
 
