@@ -3,6 +3,7 @@
 ```
 skill/
   SKILL.md              — Skill entry point, routing table, frontmatter
+  Verdict.md            — Severity mapping, posting, structured verdict block
   CodeQuality.md        — Code quality lens (always applied)
   Security.md           — Security lens (OWASP Top 10)
   Hardening.md          — Hardening lens (defensive infrastructure patterns H-01–H-08)
@@ -19,5 +20,5 @@ skill/
 ```
 
 - `skill/SKILL.md` — Entry point. YAML frontmatter for skill activation, workflow routing table, lens selection logic.
-- `skill/Workflows/*.md` — Executable workflow files. Each defines a step-by-step review procedure.
+- `skill/Workflows/*.md` — One file per review: its scope, its facts and its limits.
 - `skill/*.md` (non-SKILL) — Lens reference documents. Loaded on-demand by workflows. Each contains a detailed checklist for one review perspective.

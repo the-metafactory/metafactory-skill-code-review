@@ -81,7 +81,7 @@ Echo reads the **CI lint gate**, she does not run the linter herself. CI is what
 
 **The whole section is conditional on a lint gate existing.** Decide once at the top, then proceed.
 
-#### Step 0 — Detect the lint gate
+#### Lint gate states
 
 Three states. Decide which one this repo is in *before* doing anything else, and state it in the review header:
 
@@ -123,7 +123,7 @@ The `gh pr checks --json` shape returned by each entry is:
 
 If state 2 or 3, you're done with this section. Move on.
 
-#### Steps 1-5 — Only when `lint gate: ci`
+#### Checks when `lint gate: ci`
 
 - [ ] **CI lint job result.** Map `state` to a finding:
   - `state: FAILURE` (or `bucket: fail`) → **critical** finding. The PR cannot merge until the gate is green. Pull the actual lint output (next step) so the author doesn't have to dig.
