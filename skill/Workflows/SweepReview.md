@@ -4,7 +4,7 @@ The `--fix` mode. Every finding ends fixed or justified, the fixes are pushed to
 
 **A sweep never approves its own work.** No `gh pr review`, no verdict block. The next review decides.
 
-- The findings are the unresolved review comments and requested changes, or a fresh review when there are none:
+- The findings are the unresolved review comments and requested changes. Add a fresh review when there are none, or when the head has commits that no review has covered:
   ```bash
   gh pr view {N} --repo {owner/repo} --json reviews,comments
   gh api repos/{owner}/{repo}/pulls/{N}/comments

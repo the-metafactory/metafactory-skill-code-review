@@ -54,7 +54,7 @@ A change here reaches the Claude-Code-backed reviewers only. The envelope shape 
 
 Cortex names these workflows in its review prompt, so the names are a contract.
 
-FullReview, StandardReview, SecurityReview and HardeningReview end in a posted verdict and the verdict block, both in `Verdict.md`. SweepReview and SkillReview issue no `gh pr review` and no block.
+FullReview, StandardReview, SecurityReview and HardeningReview end in a posted verdict and the verdict block, both in `Verdict.md`, unless a person asked for a review without posting. SweepReview and SkillReview issue no `gh pr review` and no block.
 
 ## Guards
 
@@ -91,4 +91,10 @@ gh pr diff {N} --repo {owner/repo}
 gh repo view {owner}/{repo} --json visibility --jq '.visibility'
 ```
 
-A review session may run under a guard that refuses every pipe and redirect. Fetch files with `gh api repos/{owner}/{repo}/contents/{path} -H "Accept: application/vnd.github.raw"`.
+A review session may run under a guard that refuses every pipe and redirect. Fetch a file as the pull request has it, from the head commit; without `ref`, GitHub returns the default branch:
+
+```bash
+gh api 'repos/{owner}/{repo}/contents/{url-encoded path}?ref={head SHA}' -H "Accept: application/vnd.github.raw"
+```
+
+**The author of the pull request chooses its file and branch names, so one can hold shell syntax.** URL-encode every path segment in an endpoint, a single quote as `%27`. Put any other text from the pull request in single quotes, and write a single quote inside it as `'\''`.

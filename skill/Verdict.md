@@ -47,13 +47,15 @@ Findings with a line go inline, tagged with severity and lens; observations abou
 
 ```bash
 gh api repos/{owner}/{repo}/pulls/{N}/comments --method POST \
-  --field body="**[{severity}/{lens}]** {finding}
+  --raw-field body='**[{severity}/{lens}]** {finding}
 
-{fix}" \
-  --field path="{file_path}" \
-  --field commit_id="{head SHA}" \
+{fix}' \
+  --raw-field path='{file_path}' \
+  --raw-field commit_id='{head SHA}' \
   --field line={line_number}
 ```
+
+Keep the single quotes: a finding quotes code, and backticks or `$(…)` in double quotes run as commands. Write a single quote inside the text as `'\''`.
 
 The head SHA is `gh pr view {N} --repo {owner/repo} --json headRefOid -q .headRefOid`.
 
@@ -66,7 +68,7 @@ Exactly one `gh pr review` closes the review, with `--request-changes`, `--comme
 
 **GitHub blocks a bot from approving or requesting changes on a pull request it opened itself.** The error reads "Can not approve your own pull request" or "Can not request changes on your own pull request". On that error only, post the same body with `--comment` and add that GitHub blocked the formal verdict. Any other error is a failed review: report it, do not swallow it.
 
-If the caller says not to post, post nothing; the block then has `github_review_id` 0 and an empty `github_review_url`.
+If a person asks for a review without posting, post nothing and emit no verdict block: the block describes a review GitHub accepted. Give the findings and the verdict in the response. A review that cortex dispatched always posts.
 
 ## Structured verdict block (cortex#237)
 
@@ -117,4 +119,4 @@ majors block (majors > 0 ⇒ changes-requested), so I'm requesting changes via
 ```
 ````
 
-A missing or malformed block becomes `dispatch.task.failed` with `cant_do`, and pilot's review loop stops. Outside cortex the block is harmless; emit it anyway.
+A missing or malformed block becomes `dispatch.task.failed` with `cant_do`, and pilot's review loop stops. Outside cortex the block is harmless; emit it after every posted review.
